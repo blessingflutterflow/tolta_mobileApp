@@ -5,6 +5,7 @@ import 'package:flutter_animate/flutter_animate.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:phosphor_flutter/phosphor_flutter.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../../../core/constants/app_constants.dart';
 import '../../../../core/services/firestore_service.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -29,6 +30,38 @@ class ProfileScreen extends ConsumerWidget {
 
   Future<void> _logout(BuildContext context) async {
     await FirebaseAuth.instance.signOut();
+    if (context.mounted) context.go(AppRoutes.onboarding);
+  }
+
+  Future<void> _deleteAccount(BuildContext context) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Delete Account'),
+        content: const Text(
+          'This will permanently delete your account and all your data. This cannot be undone.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, false),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(ctx, true),
+            style: TextButton.styleFrom(foregroundColor: Colors.red),
+            child: const Text('Delete'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+
+    final user = FirebaseAuth.instance.currentUser;
+    if (user == null) return;
+
+    await FirebaseFirestore.instance.collection('users').doc(user.uid).delete();
+    await user.delete();
+
     if (context.mounted) context.go(AppRoutes.onboarding);
   }
 
@@ -193,13 +226,30 @@ class ProfileScreen extends ConsumerWidget {
                         icon: PhosphorIcons.lock(PhosphorIconsStyle.fill),
                         label: 'Privacy Policy',
                         showChevron: true,
-                        onTap: () {},
+                        onTap: () => launchUrl(
+                          Uri.parse('https://tolta-admin.vercel.app/privacy-policy'),
+                          mode: LaunchMode.externalApplication,
+                        ),
                       ),
                       _SettingsTile(
                         icon: PhosphorIcons.file(PhosphorIconsStyle.fill),
                         label: 'Terms of Service',
                         showChevron: true,
                         onTap: () {},
+                      ),
+                      const Divider(
+                        indent: AppSpacing.xl,
+                        endIndent: AppSpacing.xl,
+                      ),
+
+                      // Danger zone
+                      _SectionHeader(title: 'Danger Zone'),
+                      _SettingsTile(
+                        icon: PhosphorIcons.trash(PhosphorIconsStyle.fill),
+                        label: 'Delete Account',
+                        subtitle: 'Permanently delete your account and data',
+                        onTap: () => _deleteAccount(context),
+                        iconColor: Colors.red,
                       ),
                       const Divider(
                         indent: AppSpacing.xl,
@@ -316,6 +366,7 @@ class _SettingsTile extends StatelessWidget {
   final String? subtitle;
   final VoidCallback? onTap;
   final bool showChevron;
+  final Color? iconColor;
 
   const _SettingsTile({
     required this.icon,
@@ -323,6 +374,7 @@ class _SettingsTile extends StatelessWidget {
     this.subtitle,
     this.onTap,
     this.showChevron = false,
+    this.iconColor,
   });
 
   @override
@@ -337,10 +389,12 @@ class _SettingsTile extends StatelessWidget {
         width: 36,
         height: 36,
         decoration: BoxDecoration(
-          color: AppColors.surface,
+          color: iconColor != null
+              ? iconColor!.withOpacity(0.1)
+              : AppColors.surface,
           borderRadius: AppRadius.smBr,
         ),
-        child: Icon(icon, size: 18, color: AppColors.dark),
+        child: Icon(icon, size: 18, color: iconColor ?? AppColors.dark),
       ),
       title: Text(label, style: AppTypography.labelMedium),
       subtitle: subtitle != null
