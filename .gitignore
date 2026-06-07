@@ -1,0 +1,24 @@
+# This monorepo holds only the Flutter mobile apps (tolta/, tolta_driver/).
+# Everything else in the parent directory is excluded.
+
+# Other projects sharing this directory
+tolta-admin/
+quickstart-flutter/
+
+# Node
+node_modules/
+package.json
+package-lock.json
+
+# Project docs not shipped in the mobile repo
+plan.md
+driver.md
+
+# Tooling
+.claude/
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db

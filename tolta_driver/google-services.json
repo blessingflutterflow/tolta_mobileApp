@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "118601608816",
+    "project_id": "tolta-b7ece",
+    "storage_bucket": "tolta-b7ece.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:118601608816:android:driver_app_placeholder",
+        "android_client_info": {
+          "package_name": "com.lakaleza.tolta.driver"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD4Fn20w4mAwIjYQKTD9Y81ZKNyXGFHyo4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
