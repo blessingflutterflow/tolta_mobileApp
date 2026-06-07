@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tolta — Privacy Policy</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #0f0f1a 0%, #1a1a2e 50%, #16213e 100%);
+            color: #e0e0e0;
+            line-height: 1.8;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 40px 24px 80px;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            padding: 60px 0 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            margin-bottom: 48px;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #6C63FF, #E040FB);
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 32px;
+            font-weight: 700;
+            color: #fff;
+            box-shadow: 0 8px 32px rgba(108, 99, 255, 0.3);
+        }
+
+        .header h1 {
+            font-size: 36px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 8px;
+            letter-spacing: -0.5px;
+        }
+
+        .header .subtitle {
+            font-size: 16px;
+            color: #8888aa;
+        }
+
+        .header .subtitle span {
+            color: #6C63FF;
+            font-weight: 600;
+        }
+
+        .last-updated {
+            margin-top: 12px;
+            font-size: 14px;
+            color: #666;
+        }
+
+        /* Sections */
+        .section {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            border-radius: 16px;
+            padding: 32px;
+            margin-bottom: 24px;
+            transition: border-color 0.3s;
+        }
+
+        .section:hover {
+            border-color: rgba(108, 99, 255, 0.3);
+        }
+
+        .section h2 {
+            font-size: 22px;
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section h2 .icon {
+            font-size: 24px;
+        }
+
+        .section p {
+            margin-bottom: 12px;
+            font-size: 15px;
+            color: #c0c0d0;
+        }
+
+        .section p:last-child {
+            margin-bottom: 0;
+        }
+
+        .section ul {
+            margin: 12px 0;
+            padding-left: 24px;
+        }
+
+        .section ul li {
+            margin-bottom: 10px;
+            font-size: 15px;
+            color: #c0c0d0;
+            list-style: none;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .section ul li::before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #6C63FF;
+        }
+
+        .section ul li strong {
+            color: #e0e0ff;
+        }
+
+        /* Data Types Grid */
+        .data-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin: 16px 0;
+        }
+
+        .data-card {
+            background: rgba(108, 99, 255, 0.06);
+            border: 1px solid rgba(108, 99, 255, 0.1);
+            border-radius: 12px;
+            padding: 16px;
+        }
+
+        .data-card .label {
+            font-size: 13px;
+            color: #6C63FF;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .data-card .value {
+            font-size: 14px;
+            color: #c0c0d0;
+            margin-top: 4px;
+        }
+
+        .data-card .collected {
+            color: #4ade80;
+            font-weight: 500;
+        }
+
+        .data-card .not-collected {
+            color: #888;
+        }
+
+        /* Contact Info */
+        .contact-box {
+            background: linear-gradient(135deg, rgba(108, 99, 255, 0.1), rgba(224, 64, 251, 0.06));
+            border: 1px solid rgba(108, 99, 255, 0.2);
+            border-radius: 16px;
+            padding: 28px;
+            text-align: center;
+            margin-top: 32px;
+        }
+
+        .contact-box h3 {
+            color: #fff;
+            font-size: 18px;
+            margin-bottom: 12px;
+        }
+
+        .contact-box p {
+            color: #8888aa;
+            font-size: 15px;
+        }
+
+        .contact-box a {
+            color: #6C63FF;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .contact-box a:hover {
+            text-decoration: underline;
+        }
+
+        /* Footer */
+        .footer {
+            text-align: center;
+            padding: 40px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+            margin-top: 48px;
+        }
+
+        .footer p {
+            color: #555;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px 16px 60px;
+            }
+            
+            .header h1 {
+                font-size: 28px;
+            }
+
+            .section {
+                padding: 20px;
+            }
+
+            .data-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Smooth scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Table for third party services */
+        .table-wrap {
+            overflow-x: auto;
+            margin: 16px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+        }
+
+        table th {
+            background: rgba(108, 99, 255, 0.1);
+            color: #e0e0ff;
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 600;
+            border-bottom: 2px solid rgba(108, 99, 255, 0.2);
+        }
+
+        table td {
+            padding: 12px 16px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            color: #c0c0d0;
+        }
+
+        table tr:last-child td {
+            border-bottom: none;
+        }
+
+        table tr:hover td {
+            background: rgba(255, 255, 255, 0.02);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">T</div>
+            <h1>Privacy Policy</h1>
+            <p class="subtitle">for <span>Tolta</span> — Grocery Delivery</p>
+            <p class="last-updated">Last updated: June 7, 2026</p>
+        </div>
+
+        <!-- Intro -->
+        <div class="section">
+            <h2><span class="icon">📋</span> Introduction</h2>
+            <p>Tolta ("we", "our", or "us") is a grocery delivery marketplace that connects users with local vendors in South Africa. This Privacy Policy explains how we collect, use, and protect your personal information when you use our mobile application.</p>
+            <p>By using Tolta, you agree to the collection and use of information in accordance with this policy.</p>
+        </div>
+
+        <!-- Data We Collect -->
+        <div class="section">
+            <h2><span class="icon">📊</span> Data We Collect</h2>
+            <div class="data-grid">
+                <div class="data-card">
+                    <div class="label">Personal Information</div>
+                    <div class="value collected">✅ Collected</div>
+                    <div class="value">Name, email, phone number, delivery address</div>
+                </div>
+                <div class="data-card">
+                    <div class="label">Location</div>
+                    <div class="value collected">✅ Collected</div>
+                    <div class="value">Approximate & precise location for delivery</div>
+                </div>
+                <div class="data-card">
+                    <div class="label">Financial Info</div>
+                    <div class="value collected">✅ Collected</div>
+                    <div class="value">Payment card info (processed securely via PayStack)</div>
+                </div>
+                <div class="data-card">
+                    <div class="label">Photos / Media</div>
+                    <div class="value collected">✅ Collected</div>
+                    <div class="value">Profile photos (optional, user-uploaded)</div>
+                </div>
+                <div class="data-card">
+                    <div class="label">Purchase History</div>
+                    <div class="value collected">✅ Collected</div>
+                    <div class="value">Order history, cart items, preferences</div>
+                </div>
+                <div class="data-card">
+                    <div class="label">Device Information</div>
+                    <div class="value collected">✅ Collected</div>
+                    <div class="value">Device ID, push notification tokens, app version</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- How We Use Data -->
+        <div class="section">
+            <h2><span class="icon">🎯</span> How We Use Your Data</h2>
+            <ul>
+                <li><strong>Account Management</strong> — Create and manage your user account, verify identity via OTP</li>
+                <li><strong>Order Fulfillment</strong> — Process orders, coordinate delivery between vendors and drivers</li>
+                <li><strong>Real-Time Tracking</strong> — Share your delivery location with drivers for accurate navigation</li>
+                <li><strong>Push Notifications</strong> — Send order updates, delivery status, and promotional offers</li>
+                <li><strong>Payments</strong> — Process transactions securely through PayStack</li>
+                <li><strong>Analytics & Improvements</strong> — Understand app usage to improve features and performance</li>
+                <li><strong>Customer Support</strong> — Respond to inquiries and resolve issues</li>
+            </ul>
+        </div>
+
+        <!-- Third Party Services -->
+        <div class="section">
+            <h2><span class="icon">🔗</span> Third-Party Services</h2>
+            <p>Tolta integrates with trusted third-party services to provide its functionality. Each service has its own privacy policy governing data handling:</p>
+            
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Service</th>
+                            <th>Purpose</th>
+                            <th>Data Shared</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Firebase</strong> (Google)</td>
+                            <td>Authentication, push notifications, storage, crash reporting</td>
+                            <td>User IDs, device tokens, crash logs</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Google Maps</strong></td>
+                            <td>Location services, delivery tracking</td>
+                            <td>Location data, search queries</td>
+                        </tr>
+                        <tr>
+                            <td><strong>PayStack</strong></td>
+                            <td>Payment processing</td>
+                            <td>Payment card info, transaction details</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Twilio</strong></td>
+                            <td>Phone verification (OTP)</td>
+                            <td>Phone number</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Hive</strong></td>
+                            <td>Local data storage (offline)</td>
+                            <td>No data shared externally</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Data Protection -->
+        <div class="section">
+            <h2><span class="icon">🔒</span> Data Protection</h2>
+            <p>We take data security seriously. Here's how we protect your information:</p>
+            <ul>
+                <li><strong>Encryption in Transit</strong> — All data sent between the app and our servers is encrypted using industry-standard TLS/SSL protocols</li>
+                <li><strong>Secure Storage</strong> — User data is stored in secure, access-controlled cloud infrastructure (Google Cloud / Firebase)</li>
+                <li><strong>Access Controls</strong> — Only authorized personnel and systems can access user data, and only for legitimate purposes</li>
+                <li><strong>Payment Security</strong> — All payment processing is handled by PayStack (PCI DSS compliant); we never store full card details</li>
+            </ul>
+        </div>
+
+        <!-- Your Rights -->
+        <div class="section">
+            <h2><span class="icon">⚖️</span> Your Rights</h2>
+            <p>In compliance with South Africa's Protection of Personal Information Act (POPIA), you have the following rights:</p>
+            <ul>
+                <li><strong>Access</strong> — Request a copy of the personal data we hold about you</li>
+                <li><strong>Correction</strong> — Request correction of inaccurate or incomplete data</li>
+                <li><strong>Deletion</strong> — Request deletion of your account and associated data</li>
+                <li><strong>Objection</strong> — Object to the processing of your data for specific purposes</li>
+                <li><strong>Data Portability</strong> — Request your data in a structured, commonly used format</li>
+            </ul>
+            <p>To exercise any of these rights, contact us at the email below. We will respond within 30 days as required by POPIA.</p>
+        </div>
+
+        <!-- Data Retention -->
+        <div class="section">
+            <h2><span class="icon">🗑️</span> Data Retention</h2>
+            <p>We retain your personal data for as long as your account is active or as needed to provide our services. When you delete your account, we will delete or anonymize your personal data within 90 days, unless retention is required by law.</p>
+        </div>
+
+        <!-- Children -->
+        <div class="section">
+            <h2><span class="icon">👶</span> Children's Privacy</h2>
+            <p>Tolta is not intended for users under the age of 18. We do not knowingly collect personal information from children. If we become aware that a child under 18 has provided us with personal information, we will delete it promptly.</p>
+        </div>
+
+        <!-- Changes -->
+        <div class="section">
+            <h2><span class="icon">🔄</span> Changes to This Policy</h2>
+            <p>We may update this Privacy Policy from time to time. We will notify you of any material changes by posting the new policy on this page and updating the "Last updated" date. Continued use of the app after changes constitutes acceptance of the updated policy.</p>
+        </div>
+
+        <!-- Contact -->
+        <div class="contact-box">
+            <h3>📧 Contact Us</h3>
+            <p>If you have questions, concerns, or requests regarding this Privacy Policy or your data:</p>
+            <p style="margin-top: 12px;">
+                <strong>Email:</strong> <a href="mailto:soulune@soulune.agency">soulune@soulune.agency</a>
+            </p>
+            <p style="margin-top: 4px;">
+                <strong>App:</strong> Tolta — Grocery Delivery Marketplace
+            </p>
+            <p style="margin-top: 4px;">
+                <strong>Country:</strong> South Africa
+            </p>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <p>&copy; 2026 Tolta. All rights reserved.</p>
+            <p style="margin-top: 4px; font-size: 13px;">Built with ❤️ for South Africa</p>
+        </div>
+    </div>
+</body>
+</html>
